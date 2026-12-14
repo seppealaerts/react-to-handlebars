@@ -9,8 +9,8 @@
     "scripts"
   ],
   "bin": {
-    "react-to-handlebars": "./scripts/build.mjs",
-    "react-to-handlebars-preview": "./scripts/preview.mjs"
+    "react-to-handlebars": "scripts/build.mjs",
+    "react-to-handlebars-preview": "scripts/preview.mjs"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
