@@ -51,6 +51,8 @@ function findReactFiles(dir, fileList = []) {
     const stat = require("fs").statSync(filePath);
     if (stat.isDirectory()) findReactFiles(filePath, fileList);
     else if (file.endsWith(".tsx")) fileList.push(filePath);
+    else if (file.endsWith(".jsx"))
+      console.warn(`⚠ Skipping ${filePath}: only .tsx is supported.`);
   });
   return fileList;
 }
