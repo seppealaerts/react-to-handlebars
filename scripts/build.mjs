@@ -3,7 +3,7 @@
 /**
  * Build script to convert React components to Handlebars templates.
  * Usage: node build.mjs <dir>
- *   dir  Directory containing .tsx/.jsx components (required). Resolved relative to cwd.
+ *   dir  Directory containing .tsx components (required). Resolved relative to cwd.
  *        Output .handlebars files are written next to sources.
  * Example: npx react-to-handlebars source/components
  *
@@ -50,8 +50,7 @@ function findReactFiles(dir, fileList = []) {
     const filePath = join(dir, file);
     const stat = require("fs").statSync(filePath);
     if (stat.isDirectory()) findReactFiles(filePath, fileList);
-    else if (file.endsWith(".jsx") || file.endsWith(".tsx"))
-      fileList.push(filePath);
+    else if (file.endsWith(".tsx")) fileList.push(filePath);
   });
   return fileList;
 }
@@ -288,9 +287,7 @@ async function buildTemplate(componentPath, componentsDir, consumerReact) {
         .replace(/^\//, "");
       const outputPath = join(
         componentsDir,
-        relativePath
-          .replace(/\.tsx$/, ".handlebars")
-          .replace(/\.jsx$/, ".handlebars")
+        relativePath.replace(/\.tsx$/, ".handlebars")
       );
       if (!existsSync(dirname(outputPath)))
         mkdirSync(dirname(outputPath), { recursive: true });

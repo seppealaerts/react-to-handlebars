@@ -16,7 +16,7 @@ Peer dependency: **React** (^18 or ^19).
 
 ## CLI
 
-Build all `.tsx` / `.jsx` files in a directory to `.handlebars` files (output next to sources):
+Build all `.tsx` files in a directory to `.handlebars` files (output next to sources):
 
 ```bash
 npx react-to-handlebars <dir>
